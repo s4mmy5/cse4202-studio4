@@ -129,6 +129,3 @@ static inline void pmccntr_reset(void) {
 }
 
 #endif //__ASMARM_ARCH_PERFMON_H
-Quiz 3
-
-Due soon - overdue left
