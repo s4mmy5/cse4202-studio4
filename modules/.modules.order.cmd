@@ -1,1 +1,1 @@
-cmd_/build/cse4202-studio4/modules/modules.order := {   echo /build/cse4202-studio4/modules/simple_module.ko;   echo /build/cse4202-studio4/modules/jiffies_module.ko; :; } | awk '!x[$$0]++' - > /build/cse4202-studio4/modules/modules.order
+cmd_/build/cse4202-studio4/modules/modules.order := {   echo /build/cse4202-studio4/modules/enable_ccnt.ko; :; } | awk '!x[$$0]++' - > /build/cse4202-studio4/modules/modules.order

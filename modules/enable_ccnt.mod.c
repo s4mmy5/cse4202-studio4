@@ -27,10 +27,11 @@ static const struct modversion_info ____versions[]
 __used __section("__versions") = {
 	{ 0xb92a4e79, "module_layout" },
 	{ 0xc5850110, "printk" },
+	{ 0x294b9ea1, "on_each_cpu" },
 	{ 0xb1ad28e0, "__gnu_mcount_nc" },
 };
 
 MODULE_INFO(depends, "");
 
 
-MODULE_INFO(srcversion, "5BCAFC9691F038764A2CCC1");
+MODULE_INFO(srcversion, "D1EAB317294D3655B73AE43");

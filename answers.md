@@ -1,5 +1,6 @@
 # Studio 5: Loadable kernel modules
 
+## Main Exercices
 1. Contributors:
    - Jonathan Rodriguez Gomez
 
@@ -199,3 +200,71 @@ ipv6                  503808  44
 ```
 
 367 ticks occured between the init and exit messages.
+
+## Enrichment modules
+
+7. simple_module.ko when init returns -EINVAL:
+```
+root@mikey:/home/sammy# insmod simple_module.ko 
+insmod: ERROR: could not insert module simple_module.ko: Invalid parameters
+```
+
+8. kallsyms EXPORTED_SYMBOLS:
+
+there are too many symbols so here is a few of them:
+```
+c0ebe9dc r __ksymtab___blkdev_issue_zeroout
+c0ebe9e8 r __ksymtab___block_write_begin
+c0ebe9f4 r __ksymtab___block_write_full_page
+c0ebea00 r __ksymtab___blockdev_direct_IO
+c0ebea0c r __ksymtab___bread_gfp
+c0ebea18 r __ksymtab___breadahead
+c0ebea24 r __ksymtab___breadahead_gfp
+c0ebea30 r __ksymtab___break_lease
+c0ebea3c r __ksymtab___brelse
+c0ebea48 r __ksymtab___bswapdi2
+c0ebea54 r __ksymtab___bswapsi2
+c0ebea60 r __ksymtab___cancel_dirty_page
+c0ebea6c r __ksymtab___cap_empty_set
+c0ebea78 r __ksymtab___cgroup_bpf_run_filter_sk
+c0ebea84 r __ksymtab___cgroup_bpf_run_filter_skb
+c0ebea90 r __ksymtab___cgroup_bpf_run_filter_sock_addr
+c0ebea9c r __ksymtab___cgroup_bpf_run_filter_sock_ops
+c0ebeaa8 r __ksymtab___check_sticky
+c0ebeab4 r __ksymtab___cleancache_get_page
+c0ebeac0 r __ksymtab___cleancache_init_fs
+c0ebeacc r __ksymtab___cleancache_init_shared_fs
+c0ebead8 r __ksymtab___cleancache_invalidate_fs
+c0ebeae4 r __ksymtab___cleancache_invalidate_inode
+c0ebeaf0 r __ksymtab___cleancache_invalidate_page
+c0ebeafc r __ksymtab___cleancache_put_page
+c0ebeb08 r __ksymtab___close_fd
+c0ebeb14 r __ksymtab___clzdi2
+c0ebeb20 r __ksymtab___clzsi2
+c0ebeb2c r __ksymtab___cond_resched_lock
+c0ebeb38 r __ksymtab___cpu_active_mask
+c0ebeb44 r __ksymtab___cpu_online_mask
+c0ebeb50 r __ksymtab___cpu_possible_mask
+c0ebeb5c r __ksymtab___cpu_present_mask
+c0ebeb68 r __ksymtab___cpuhp_remove_state
+c0ebeb74 r __ksymtab___cpuhp_remove_state_cpuslocked
+c0ebeb80 r __ksymtab___cpuhp_setup_state
+```
+
+Here is an example of the EXPORT_SYMBOL macro:
+```
+const struct mem_type *get_mem_type(unsigned int type)
+{
+	return type < ARRAY_SIZE(mem_types) ? &mem_types[type] : NULL;
+}
+EXPORT_SYMBOL(get_mem_type);
+```
+
+9.  Kernel module ccnt benchmark:
+```
+Clock Cycle 1: 4085990658
+Clock Cycle 2: 4085990723
+Function call delta: 65
+```
+
+For comparison the syscall implementation took 626 cycles. Of course it would take more testing reach a conclusive observation but for now the kernel module implementation is one order of magnitute faster. This is because we are not incurring all the overhead of going through the syscall handler.

@@ -1,0 +1,1 @@
+cmd_/build/cse4202-studio4/modules/enable_ccnt.ko := arm-linux-gnueabihf-ld -r -EL --build-id=sha1  -T scripts/module.lds -o /build/cse4202-studio4/modules/enable_ccnt.ko /build/cse4202-studio4/modules/enable_ccnt.o /build/cse4202-studio4/modules/enable_ccnt.mod.o;  true

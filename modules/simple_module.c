@@ -6,13 +6,14 @@
 #include <linux/init.h>
 #include <linux/module.h>
 #include <linux/kernel.h>
+#include <linux/errno.h>
 
 /* init function - logs that initialization happened, returns success */
 static int
 simple_init(void)
 {
-    printk(KERN_ALERT "simple module initialized\n");
-    return 0;
+    printk(KERN_ALERT "simple module initialized with error\n");
+    return -EINVAL;
 }
 
 /* exit function - logs that the module is being removed */
